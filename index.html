@@ -1014,6 +1014,153 @@
       text-align: right;
     }
 
+    /* Compact Top Weight Strip (Placed above the Result Card for iPhone ergonomics) */
+    .weight-top-card {
+      background: var(--glass-surface, var(--surface));
+      backdrop-filter: blur(18px) saturate(165%);
+      -webkit-backdrop-filter: blur(18px) saturate(165%);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .weight-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .weight-top-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0;
+    }
+
+    .weight-top-label svg {
+      color: var(--teal);
+      flex-shrink: 0;
+    }
+
+    body.species-cat .weight-top-label svg {
+      color: var(--cat-color);
+    }
+
+    .weight-top-input-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .weight-top-input {
+      width: 92px;
+      min-height: 36px;
+      padding: 6px 10px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--teal);
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 700;
+      text-align: right;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .weight-top-input:focus {
+      outline: none;
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px var(--teal-soft);
+    }
+
+    body.species-cat .weight-top-input {
+      color: var(--cat-color);
+    }
+
+    body.species-cat .weight-top-input:focus {
+      border-color: var(--cat-color);
+      box-shadow: 0 0 0 3px var(--cat-bg);
+    }
+
+    .weight-top-unit {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .weight-top-card .quick-weights {
+      margin-top: 9px;
+    }
+
+    @media (max-width: 859px) {
+      .weight-top-card {
+        padding: 9px 12px;
+        margin-bottom: 9px;
+        border-radius: 16px;
+      }
+      .result-banner {
+        padding: 12px 14px;
+        margin-bottom: 9px;
+        border-radius: 18px;
+      }
+      .result-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      .result-metric-val {
+        font-size: 22px;
+      }
+      .result-metric-sub {
+        font-size: 11px;
+        margin-top: 2px;
+      }
+      .result-visual-cue {
+        margin-top: 8px;
+        padding: 6px 10px;
+      }
+      .result-footer-bar {
+        margin-top: 8px;
+        padding-top: 7px;
+      }
+      .result-footer-bar .btn-glass {
+        min-height: 30px;
+        padding: 5px 11px;
+        font-size: 12px;
+      }
+      .calc-panel {
+        padding: 12px 13px;
+      }
+      .calc-panel .section-label {
+        margin-bottom: 7px;
+      }
+      .regimen-pills {
+        gap: 5px;
+        margin-bottom: 10px;
+      }
+      .regimen-pill {
+        padding: 7px 11px;
+        border-radius: 11px;
+      }
+      .regimen-title {
+        font-size: 13px;
+      }
+      .regimen-sub {
+        font-size: 11px;
+        margin-top: 1px;
+      }
+      .regimen-dose-badge {
+        font-size: 12px;
+      }
+    }
+
     .calc-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -13834,9 +13981,11 @@
         setStickyDoseBarVisible(false);
         return;
       }
-      const topbarH = document.querySelector('.topbar')?.offsetHeight || 90;
+      const isMobile = window.innerWidth < 860;
+      const detailPane = document.getElementById('detailPane');
+      const refTop = isMobile && detailPane ? detailPane.getBoundingClientRect().top : (document.querySelector('.topbar')?.offsetHeight || 90);
       const rect = target.getBoundingClientRect();
-      setStickyDoseBarVisible(rect.bottom < topbarH + 12);
+      setStickyDoseBarVisible(rect.bottom < refTop + 14);
     }
 
     function bindDoseSliderListener() {
@@ -14020,6 +14169,24 @@
       const presets = state.species === 'cat' ? [2, 3, 4, 5, 6] : [3, 5, 10, 15, 25, 35];
 
       return `
+        ${!snap.isTopical ? `
+        <div class="weight-top-card">
+          <div class="weight-top-row">
+            <label for="calcWeightInput" class="weight-top-label">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1.5 12a2 2 0 0 1-2 2h-11a2 2 0 0 1-2-2L6 7z"/><path d="M9 7a3 3 0 1 1 6 0"/></svg>
+              <span>น้ำหนักสัตว์ป่วย (kg)</span><span id="calcWeightReadout" style="display:none;">${fmtNum(snap.w)} kg</span>
+            </label>
+            <div class="weight-top-input-wrap">
+              <input id="calcWeightInput" class="weight-top-input tabular" type="number" inputmode="decimal" min="0.1" max="120" step="0.1" value="${snap.w || ''}" aria-label="น้ำหนักสัตว์ป่วย (kg)">
+              <span class="weight-top-unit">kg</span>
+            </div>
+          </div>
+          <div class="quick-weights">
+            ${presets.map(p => `<button type="button" class="qw-btn ${Math.abs(snap.w - p) < 0.01 ? 'active' : ''}" data-quick-weight="${p}">${p} kg</button>`).join('')}
+          </div>
+        </div>
+        ` : ''}
+
         <div id="liveResultBanner" class="result-banner">
           <div class="result-grid">
             <div>
@@ -14071,37 +14238,24 @@
             <div class="ophth-tip-pill"><strong>การเตรียมตา</strong>เช็ดขี้ตาด้วย NSS ปลอดเชื้อก่อนหยอด และห้ามปลายขวดแตะตา</div>
           </div>
           ` : `
-          <div class="calc-grid">
-            <div class="field-group">
-              <label for="calcWeightInput">
-                <span>2. น้ำหนักสัตว์ป่วย (kg)</span>
-                <span id="calcWeightReadout" class="tabular" style="color:var(--teal);font-family:var(--font-mono);">${fmtNum(snap.w)} kg</span>
-              </label>
-              <input id="calcWeightInput" class="styled-input tabular" type="number" inputmode="decimal" min="0.1" max="120" step="0.1" value="${snap.w || ''}">
-              <div class="quick-weights">
-                ${presets.map(p => `<button type="button" class="qw-btn ${Math.abs(snap.w - p) < 0.01 ? 'active' : ''}" data-quick-weight="${p}">${p} kg</button>`).join('')}
-              </div>
-            </div>
-
-            <div class="field-group">
-              <label for="doseSliderInput">
-                <span>3. ปรับขนาดยาที่ต้องการใช้</span>
-                <span id="doseValReadout" class="tabular" style="color:var(--teal);font-family:var(--font-mono);font-weight:700;">${fmtNum(snap.doseVal)} ${esc(activeReg.unit)}</span>
-              </label>
-              <div id="doseControlBody">
-                ${isRange
-                  ? `<input id="doseSliderInput" class="dose-slider" type="range" min="${activeReg.doseMin}" max="${activeReg.doseMax}" step="${step}" value="${snap.doseVal}">
-                     <div class="slider-bounds tabular"><span id="doseMinBound">Min ${activeReg.doseMin}</span><span id="doseMaxBound">Max ${activeReg.doseMax} ${esc(activeReg.unit)}</span></div>`
-                  : `<div class="styled-input tabular" style="background:var(--surface-alt);display:flex;align-items:center;font-family:var(--font-mono);font-weight:700;color:var(--teal);">${activeReg.doseMin} ${esc(activeReg.unit)} (Fixed)</div>`
-                }
-              </div>
+          <div class="field-group" style="margin-bottom:16px;">
+            <label for="doseSliderInput">
+              <span>2. ปรับขนาดยาที่ต้องการใช้</span>
+              <span id="doseValReadout" class="tabular" style="color:var(--teal);font-family:var(--font-mono);font-weight:700;">${fmtNum(snap.doseVal)} ${esc(activeReg.unit)}</span>
+            </label>
+            <div id="doseControlBody">
+              ${isRange
+                ? `<input id="doseSliderInput" class="dose-slider" type="range" min="${activeReg.doseMin}" max="${activeReg.doseMax}" step="${step}" value="${snap.doseVal}">
+                   <div class="slider-bounds tabular"><span id="doseMinBound">Min ${activeReg.doseMin}</span><span id="doseMaxBound">Max ${activeReg.doseMax} ${esc(activeReg.unit)}</span></div>`
+                : `<div class="styled-input tabular" style="background:var(--surface-alt);display:flex;align-items:center;font-family:var(--font-mono);font-weight:700;color:var(--teal);">${activeReg.doseMin} ${esc(activeReg.unit)} (Fixed)</div>`
+              }
             </div>
           </div>
           `}
 
           <div class="field-group">
             <label>
-              <span>${snap.isTopical ? '2. รูปแบบยาหยอดตา / ยาป้ายตา' : '4. รูปแบบและความแรงยา'}</span>
+              <span>${snap.isTopical ? '2. รูปแบบยาหยอดตา / ยาป้ายตา' : '3. รูปแบบและความแรงยา'}</span>
               <span style="font-size:11.5px;color:var(--text-muted);font-weight:500;">${d.formulations.length} ตัวเลือกมาตรฐาน</span>
             </label>
             <button type="button" id="btnOpenFormSheet" class="form-picker-trigger" aria-haspopup="dialog">
@@ -14124,7 +14278,7 @@
             <div class="dispense-head">
               <div class="dispense-title">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--teal);flex-shrink:0;"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-                <span>5. จ่ายยากลับบ้าน (คำนวณจำนวนเม็ดรวม)</span>
+                <span>4. จ่ายยากลับบ้าน (คำนวณจำนวนเม็ดรวม)</span>
               </div>
               <span id="dispenseHeaderBadge" class="dispense-badge tabular">${esc(snap.dispenseBadgeText || '—')}</span>
             </div>
