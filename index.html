@@ -13382,7 +13382,7 @@
           <span class="seg-thumb" id="subtabsThumb" aria-hidden="true"></span>
           <button type="button" class="subtab-btn ${state.activeDrugTab === 'dose' ? 'active' : ''}" data-drug-tab="dose">ขนาดยา &amp; คำนวณ</button>
           <button type="button" class="subtab-btn ${state.activeDrugTab === 'clinical' ? 'active' : ''}" data-drug-tab="clinical">คลินิก &amp; ความปลอดภัย</button>
-          <button type="button" class="subtab-btn ${state.activeDrugTab === 'interactions' ? 'active' : ''}" data-drug-tab="interactions">ปฏิกิริยายา</button>
+          <button type="button" class="subtab-btn ${state.activeDrugTab === 'interactions' ? 'active' : ''}" data-drug-tab="interactions">ปฏิกิริยาระหว่างยา</button>
           <button type="button" class="subtab-btn ${state.activeDrugTab === 'notes' ? 'active' : ''}" data-drug-tab="notes">โน้ตคลินิก</button>
         </div>
         <div id="drugTabContent">${buildDrugTabPaneHtml(d, regs, activeReg, savedNote, paneAnimClass)}</div>
