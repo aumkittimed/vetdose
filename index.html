@@ -1390,8 +1390,9 @@
       padding: 7px 3px;
       border-radius: 8px;
       font-family: var(--font-sans);
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 600;
+      letter-spacing: 0.01em;
       line-height: 1.25;
       cursor: pointer;
       min-height: 36px;
@@ -12913,28 +12914,68 @@
       return `${whole > 0 ? whole : ''}${fracStr} เม็ด`;
     }
 
+    function parseFreqSegment(seg) {
+      if (!seg) return null;
+      const s = seg.toLowerCase().trim();
+      if (!s) return null;
+      if (/\bq48h\b|q48\s*[–-]\s*72h|วันเว้นวัน/.test(s)) return 0.5;
+      if (/ครั้งเดียว|\bsingle\b|\bloading\b|ก่อนเหตุการณ์|ก่อนเดินทาง|ก่อนตรวจ|ก่อนผ่าตัด/.test(s)) return 1;
+      if (/q6\s*[–-]\s*8h/.test(s)) return 3;
+      if (/q6\s*[–-]\s*12h/.test(s)) return 2;
+      if (/q8\s*[–-]\s*12h/.test(s)) return 2;
+      if (/q8\s*[–-]\s*24h/.test(s)) return 2;
+      if (/q12\s*[–-]\s*24h/.test(s)) return 2;
+      if (/q12\s*[–-]\s*48h/.test(s)) return 2;
+      if (/q24\s*[–-]\s*48h/.test(s)) return 1;
+      if (/\bq6h\b|\bqid\b|วันละ\s*4\s*ครั้ง/.test(s)) return 4;
+      if (/\bq8h\b|\btid\b|วันละ\s*3\s*ครั้ง/.test(s)) return 3;
+      if (/\bq12h\b|\bbid\b|วันละ\s*2\s*ครั้ง/.test(s)) return 2;
+      if (/\bq24h\b|\bsid\b|วันละ\s*1\s*ครั้ง|วันละครั้ง/.test(s)) return 1;
+      return null;
+    }
+
     function inferDosesPerDay(activeReg) {
       if (!activeReg) return 2;
       if ((activeReg.unit || '').toLowerCase() === 'mg/kg/24h') return 1;
-      const f = (activeReg.freq || '').toLowerCase();
-      if (/^q48h|q48[–-]72h/.test(f)) return 0.5;
-      if (/q6h(?!\s*[–-])/.test(f)) return 4;
-      if (/q6[–-]8h/.test(f)) return 3;
-      if (/q8h(?!\s*[–-])/.test(f)) return 3;
-      if (/q8[–-]12h|q12h|q12[–-]24h|q6[–-]12h/.test(f)) return 2;
-      if (/q24h|q24[–-]48h|sid/.test(f)) return 1;
-      if (/ครั้งเดียว|single|loading/.test(f)) return 1;
+      const f = (activeReg.freq || '').toLowerCase().trim();
+      if (!f) return 2;
+      // Match primary dosing interval before parenthetical notes or taper/alternative clauses
+      const primary = f.split(/\(|จากนั้น|หรือ|taper|แล้วต่อ|หลังครบ|หลัง\s*\d/)[0].trim();
+      const fromPrimary = parseFreqSegment(primary);
+      if (fromPrimary !== null) return fromPrimary;
+      const fromFull = parseFreqSegment(f);
+      if (fromFull !== null) return fromFull;
       return 2;
     }
 
+    function formatDispenseFreqShort(dosesPerDay) {
+      if (dosesPerDay === 0.5) return 'q48h';
+      if (dosesPerDay === 1) return 'SID';
+      if (dosesPerDay === 2) return 'BID';
+      if (dosesPerDay === 3) return 'TID';
+      if (dosesPerDay === 4) return 'QID';
+      return `${fmtNum(dosesPerDay)}×/วัน`;
+    }
+
     function formatDispenseFreqLabel(dosesPerDay, isDailyTotal) {
-      if (isDailyTotal) return 'รวมต่อวัน (q24h)';
-      if (dosesPerDay === 0.5) return 'วันเว้นวัน (q48h)';
-      if (dosesPerDay === 1) return '1 ครั้ง/วัน (SID)';
-      if (dosesPerDay === 2) return '2 ครั้ง/วัน (BID)';
-      if (dosesPerDay === 3) return '3 ครั้ง/วัน (TID)';
-      if (dosesPerDay === 4) return '4 ครั้ง/วัน (QID)';
+      if (isDailyTotal) return 'SID (รวมต่อ 24 ชม.)';
+      if (dosesPerDay === 0.5) return 'q48h (วันเว้นวัน)';
+      if (dosesPerDay === 1) return 'SID (1×/วัน)';
+      if (dosesPerDay === 2) return 'BID (2×/วัน)';
+      if (dosesPerDay === 3) return 'TID (3×/วัน)';
+      if (dosesPerDay === 4) return 'QID (4×/วัน)';
       return `${fmtNum(dosesPerDay)} ครั้ง/วัน`;
+    }
+
+    function formatDispenseFreqHint(snap, activeReg) {
+      if (!snap || !activeReg) return '';
+      if (snap.isDailyTotalUnit) return 'ขนาดยานี้คิดเป็นปริมาณรวมต่อ 24 ชม. แล้ว (ล็อกเป็น SID)';
+      const defShort = formatDispenseFreqShort(snap.inferredFreq);
+      const curShort = formatDispenseFreqShort(snap.dispenseFreqPerDay);
+      if (snap.isFreqOverridden && Math.abs(snap.dispenseFreqPerDay - snap.inferredFreq) >= 0.001) {
+        return `เลือกเอง: ${curShort} (ค่าตั้งต้นตามข้อบ่งใช้: ${defShort} · ${activeReg.freq})`;
+      }
+      return `ตั้งต้นตามข้อบ่งใช้: ${defShort} (${activeReg.freq}) · แตะเปลี่ยนได้`;
     }
 
     let toastTimer = null;
@@ -13890,7 +13931,7 @@
         totalMg, primaryDisplayVal, primaryLabel, primaryUnit,
         secondaryVal, secondaryShort, secondaryLabel, secondarySub,
         spLabel, rxText, isTopical: false,
-        canDispenseTab, isDailyTotalUnit, dispenseFreqPerDay, dispenseFreqLabel,
+        canDispenseTab, isDailyTotalUnit, inferredFreq, isFreqOverridden: (!isDailyTotalUnit && state.dispenseFreqOverride !== null), dispenseFreqPerDay, dispenseFreqLabel,
         dispenseDays, dispenseWholeTabs, dispenseTotalText, dispenseBadgeText, dispenseFormulaText
       };
     }
@@ -14087,9 +14128,7 @@
           if (dTotal) dTotal.textContent = snap.dispenseTotalText;
           if (dSub) dSub.textContent = snap.dispenseFormulaText;
           if (dFreqHint) {
-            dFreqHint.textContent = snap.isDailyTotalUnit
-              ? 'ขนาดยานี้คิดเป็นปริมาณรวมต่อ 24 ชม. แล้ว (ล็อกเป็น 1×/วัน)'
-              : `อิงตามตารางยา: ${activeReg.freq} (แตะเปลี่ยนความถี่ได้ทันที)`;
+            dFreqHint.textContent = formatDispenseFreqHint(snap, activeReg);
           }
           document.querySelectorAll('[data-dispense-days]').forEach(btn => {
             btn.classList.toggle('active', snap.dispenseDays === parseInt(btn.dataset.dispenseDays, 10));
@@ -14297,18 +14336,18 @@
               </div>
               <div>
                 <div class="dispense-sublabel">
-                  <span>ความถี่การป้อนยาต่อวัน</span>
+                  <span>ความถี่การป้อนยา</span>
                 </div>
-                <div class="dispense-freq-row" role="group" aria-label="ความถี่การป้อนยาต่อวัน">
+                <div class="dispense-freq-row" role="group" aria-label="ความถี่การป้อนยา">
                   ${[
-                    { v: 1, lbl: '1×/วัน' },
-                    { v: 2, lbl: '2×/วัน' },
-                    { v: 3, lbl: '3×/วัน' },
-                    { v: 4, lbl: '4×/วัน' },
-                    { v: 0.5, lbl: 'q48h' }
-                  ].map(opt => `<button type="button" class="dispense-freq-btn ${Math.abs((snap.dispenseFreqPerDay || 0) - opt.v) < 0.001 ? 'active' : ''}" data-dispense-freq="${opt.v}" ${snap.isDailyTotalUnit ? 'disabled' : ''}>${opt.lbl}</button>`).join('')}
+                    { v: 1, lbl: 'SID', title: 'วันละ 1 ครั้ง (q24h)' },
+                    { v: 2, lbl: 'BID', title: 'วันละ 2 ครั้ง (q12h)' },
+                    { v: 3, lbl: 'TID', title: 'วันละ 3 ครั้ง (q8h)' },
+                    { v: 4, lbl: 'QID', title: 'วันละ 4 ครั้ง (q6h)' },
+                    { v: 0.5, lbl: 'q48h', title: 'วันเว้นวัน (ทุก 48 ชม.)' }
+                  ].map(opt => `<button type="button" class="dispense-freq-btn ${Math.abs((snap.dispenseFreqPerDay || 0) - opt.v) < 0.001 ? 'active' : ''}" data-dispense-freq="${opt.v}" title="${opt.title}" ${snap.isDailyTotalUnit ? 'disabled' : ''}>${opt.lbl}</button>`).join('')}
                 </div>
-                <div id="dispenseFreqHint" class="dispense-freq-hint">${snap.isDailyTotalUnit ? 'ขนาดยานี้คิดเป็นปริมาณรวมต่อ 24 ชม. แล้ว (ล็อกเป็น 1×/วัน)' : `อิงตามตารางยา: ${esc(activeReg.freq)} (แตะเปลี่ยนความถี่ได้ทันที)`}</div>
+                <div id="dispenseFreqHint" class="dispense-freq-hint">${esc(formatDispenseFreqHint(snap, activeReg))}</div>
               </div>
             </div>
             <div class="dispense-result-bar">
