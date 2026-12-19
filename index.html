@@ -4030,6 +4030,448 @@
         font-size: 11.5px;
       }
     }
+
+    /* === CASE CART & SIDE-BY-SIDE COMPARE === */
+    .cart-icon-btn {
+      position: relative;
+    }
+
+    .cart-badge {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--accent, #0284C7);
+      color: #FFFFFF;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(2, 132, 199, 0.45);
+      border: 2px solid var(--surface);
+      pointer-events: none;
+    }
+
+    .cart-badge.has-high-risk {
+      background: #DC2626;
+      box-shadow: 0 2px 8px rgba(220, 38, 38, 0.55);
+      animation: cartPulse 1.8s infinite;
+    }
+
+    @keyframes cartPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.12); }
+    }
+
+    .result-footer-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .btn-glass.in-cart {
+      background: rgba(16, 185, 129, 0.24);
+      border-color: rgba(16, 185, 129, 0.55);
+    }
+
+    .card-ref-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .btn-compare-refs {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 30px;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .btn-compare-refs:hover {
+      border-color: var(--teal);
+      color: var(--teal);
+      background: var(--teal-soft);
+    }
+
+    /* Wide Modal for Side-by-Side Compare & Case Cart */
+    .modal-sheet.wide {
+      max-width: 880px;
+      padding: 20px 22px;
+    }
+
+    .modal-sheet.cart-sheet {
+      max-width: 680px;
+      padding: 20px 22px;
+    }
+
+    .compare-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+
+    .compare-diff-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.14);
+      color: #B45309;
+      border: 1px solid rgba(217, 119, 6, 0.32);
+    }
+
+    body.dark .compare-diff-pill {
+      color: #FCD34D;
+    }
+
+    .compare-diff-pill.same {
+      background: rgba(16, 185, 129, 0.12);
+      color: #047857;
+      border-color: rgba(16, 185, 129, 0.3);
+    }
+
+    body.dark .compare-diff-pill.same {
+      color: #6EE7B7;
+    }
+
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .compare-col {
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .compare-col-head {
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 13.5px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .compare-col-head.bsava {
+      background: rgba(13, 148, 136, 0.12);
+      color: #0F766E;
+    }
+
+    body.dark .compare-col-head.bsava {
+      background: rgba(20, 184, 166, 0.16);
+      color: #5EEAD4;
+    }
+
+    .compare-col-head.plumbs {
+      background: rgba(217, 119, 6, 0.13);
+      color: #B45309;
+    }
+
+    body.dark .compare-col-head.plumbs {
+      background: rgba(245, 158, 11, 0.16);
+      color: #FBBF24;
+    }
+
+    .compare-col-page {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      opacity: 0.9;
+    }
+
+    .compare-col-body {
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .compare-sec-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--text-secondary);
+      margin-bottom: 5px;
+    }
+
+    .compare-reg-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 8px 10px;
+      margin-bottom: 6px;
+    }
+
+    .compare-reg-card:last-child { margin-bottom: 0; }
+
+    .compare-reg-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 3px;
+    }
+
+    .compare-reg-name {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.35;
+    }
+
+    .compare-reg-dose {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--teal);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .compare-col.plumbs .compare-reg-dose {
+      color: #D97706;
+    }
+
+    body.dark .compare-col.plumbs .compare-reg-dose {
+      color: #FBBF24;
+    }
+
+    .compare-reg-meta {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      margin-bottom: 3px;
+    }
+
+    .compare-reg-note {
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    .compare-text {
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--text);
+      margin: 0;
+    }
+
+    .compare-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    /* Case Cart Styles */
+    .cart-patient-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .cart-patient-input {
+      flex: 1;
+      min-width: 180px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 13px;
+      font-family: inherit;
+    }
+
+    .cart-ix-box {
+      border-radius: 14px;
+      padding: 11px 13px;
+      margin-bottom: 12px;
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+
+    .cart-ix-box.safe {
+      background: rgba(16, 185, 129, 0.11);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: #065F46;
+    }
+
+    body.dark .cart-ix-box.safe { color: #6EE7B7; }
+
+    .cart-ix-box.warn {
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(217, 119, 6, 0.34);
+      color: #92400E;
+    }
+
+    body.dark .cart-ix-box.warn { color: #FDE68A; }
+
+    .cart-ix-box.high {
+      background: rgba(239, 68, 68, 0.11);
+      border: 1px solid rgba(220, 38, 38, 0.36);
+      color: #991B1B;
+    }
+
+    body.dark .cart-ix-box.high { color: #FCA5A5; }
+
+    .cart-item-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 13px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .cart-item-main {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .cart-item-title-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 3px;
+    }
+
+    .cart-item-link {
+      background: none;
+      border: none;
+      padding: 0;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .cart-item-link:hover {
+      color: var(--teal);
+      text-decoration: underline;
+    }
+
+    .cart-item-dose {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--teal);
+      margin-bottom: 2px;
+    }
+
+    .cart-item-sub {
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    .cart-item-dispense {
+      display: inline-block;
+      margin-top: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(2, 132, 199, 0.11);
+      color: #0369A1;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    body.dark .cart-item-dispense {
+      background: rgba(56, 189, 248, 0.16);
+      color: #7DD3FC;
+    }
+
+    .cart-copy-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .cart-copy-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.14s ease, opacity 0.14s ease;
+    }
+
+    .cart-copy-btn:active { transform: scale(0.98); }
+
+    .cart-copy-btn.opd {
+      background: linear-gradient(135deg, #0284C7 0%, #0D9488 100%);
+      color: #FFFFFF;
+    }
+
+    .cart-copy-btn.line {
+      background: linear-gradient(135deg, #059669 0%, #10B981 100%);
+      color: #FFFFFF;
+    }
+
+    @media (max-width: 720px) {
+      .compare-grid {
+        grid-template-columns: 1fr;
+      }
+      .cart-copy-grid {
+        grid-template-columns: 1fr;
+      }
+      .modal-sheet.wide,
+      .modal-sheet.cart-sheet {
+        padding: 16px 15px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -4071,6 +4513,11 @@
           <input id="globalWeightInput" class="tabular" type="number" inputmode="decimal" min="0.1" max="120" step="0.1" value="10" aria-label="น้ำหนักสัตว์ กิโลกรัม">
           <span>kg</span>
         </div>
+
+        <button type="button" id="btnOpenCaseCart" class="icon-btn cart-icon-btn" title="ใบสั่งยาเคสนี้ (Case Cart &amp; เช็กยาตีกัน)" aria-label="เปิดใบสั่งยาเคสนี้">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="13" y2="16"/></svg>
+          <span id="caseCartBadge" class="cart-badge hidden">0</span>
+        </button>
 
         <button type="button" id="btnShareModal" class="icon-btn" title="สำรองโน้ตและวิธีติดตั้งบน Safari" aria-label="สำรองโน้ตและติดตั้ง PWA">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
@@ -4399,6 +4846,34 @@
   <!-- Mobile Left-Edge Swipe-Back Visual Pill -->
   <div id="swipeEdgeIndicator" class="swipe-edge-indicator" aria-hidden="true">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+  </div>
+
+  <!-- Side-by-Side Reference Compare Modal (BSAVA 12e vs Plumb's 10e) -->
+  <div id="compareRefModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="compareRefTitle">
+    <div class="modal-sheet wide">
+      <div class="modal-head">
+        <div>
+          <h3 id="compareRefTitle" class="modal-title">เทียบ 2 ตำรา: BSAVA 12e vs Plumb's 10e</h3>
+          <div id="compareRefSubtitle" style="font-size:12.5px;color:var(--text-secondary);margin-top:2px;"></div>
+        </div>
+        <button type="button" id="btnCloseCompareModal" class="icon-btn" aria-label="ปิดหน้าต่างเทียบตำรา">&times;</button>
+      </div>
+      <div id="compareRefBody"></div>
+    </div>
+  </div>
+
+  <!-- Multi-Drug Case Cart / Prescription Builder Modal -->
+  <div id="caseCartModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="caseCartTitle">
+    <div class="modal-sheet cart-sheet">
+      <div class="modal-head">
+        <div>
+          <h3 id="caseCartTitle" class="modal-title">ใบสั่งยาเคสนี้ (Case Rx Cart)</h3>
+          <div id="caseCartSubtitle" style="font-size:12.5px;color:var(--text-secondary);margin-top:2px;">รวมยาหลายตัวและเช็กปฏิกิริยาระหว่างยาอัตโนมัติ</div>
+        </div>
+        <button type="button" id="btnCloseCaseCart" class="icon-btn" aria-label="ปิดใบสั่งยาเคสนี้">&times;</button>
+      </div>
+      <div id="caseCartBody"></div>
+    </div>
   </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
@@ -13033,7 +13508,9 @@
       customStrengthType: 'liquid',
       dispenseDays: 7,
       dispenseFreqOverride: null,
-      ixSelected: ['meloxicam', 'prednisolone']
+      ixSelected: ['meloxicam', 'prednisolone'],
+      caseCart: [],
+      casePatientName: ''
     };
 
     function loadPersisted() {
@@ -13047,6 +13524,8 @@
         if (Array.isArray(parsed.favorites)) state.favorites = parsed.favorites;
         if (parsed.clinicNotes && typeof parsed.clinicNotes === 'object') state.clinicNotes = parsed.clinicNotes;
         if (typeof parsed.darkMode === 'boolean') state.darkMode = parsed.darkMode;
+        if (Array.isArray(parsed.caseCart)) state.caseCart = parsed.caseCart;
+        if (typeof parsed.casePatientName === 'string') state.casePatientName = parsed.casePatientName;
       } catch (e) {
         // Ignore storage restrictions
       }
@@ -13060,7 +13539,9 @@
           weightKg: state.weightKg,
           favorites: state.favorites,
           clinicNotes: state.clinicNotes,
-          darkMode: state.darkMode
+          darkMode: state.darkMode,
+          caseCart: state.caseCart,
+          casePatientName: state.casePatientName
         }));
       } catch (e) {
         // Ignore storage restrictions
@@ -13546,6 +14027,7 @@
 
       document.getElementById('navDrugCount').textContent = DRUGS.length;
       document.getElementById('navFavCount').textContent = state.favorites.length;
+      updateCaseCartBadge();
 
       document.querySelectorAll('[data-nav]').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.nav === state.activeNav);
@@ -13692,9 +14174,15 @@
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
               แหล่งอ้างอิงตำรายา
             </span>
-            <div class="card-ref-segment" role="group" aria-label="สลับแหล่งอ้างอิงตำรายาในการ์ดนี้">
-              <button type="button" class="card-ref-btn ${state.refSource === 'bsava' ? 'active-bsava' : ''}" data-ref-source="bsava">BSAVA 12e</button>
-              <button type="button" class="card-ref-btn ${state.refSource === 'plumbs' ? 'active-plumbs' : ''}" data-ref-source="plumbs">Plumb's 10e${!PLUMBS_DATA[d.id] ? ' (ไม่มี)' : ''}</button>
+            <div class="card-ref-controls">
+              <div class="card-ref-segment" role="group" aria-label="สลับแหล่งอ้างอิงตำรายาในการ์ดนี้">
+                <button type="button" class="card-ref-btn ${state.refSource === 'bsava' ? 'active-bsava' : ''}" data-ref-source="bsava">BSAVA 12e</button>
+                <button type="button" class="card-ref-btn ${state.refSource === 'plumbs' ? 'active-plumbs' : ''}" data-ref-source="plumbs">Plumb's 10e${!PLUMBS_DATA[d.id] ? ' (ไม่มี)' : ''}</button>
+              </div>
+              <button type="button" class="btn-compare-refs" data-open-compare="${d.id}" title="เทียบขนาดยาและคำเตือน BSAVA 12e กับ Plumb's 10e พร้อมกัน">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+                เทียบ 2 ตำรา
+              </button>
             </div>
           </div>
         </div>
@@ -14544,10 +15032,16 @@
               <span id="liveSpeciesChip" class="result-species-chip tabular">${snap.isTopical ? `${snap.spLabel} • Topical Eye` : `${snap.spLabel} ${fmtNum(snap.w)} kg`}</span>
               <span id="liveRefTag" class="result-ref-tag">${esc(snap.isTopical ? snap.primaryDisplayVal : fmtNum(snap.doseVal))} ${esc(activeReg.unit)} &middot; ${esc(d.activeSourceShort)}</span>
             </div>
-            <button type="button" id="btnCopyRx" class="btn-glass">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-              คัดลอก Rx
-            </button>
+            <div class="result-footer-actions">
+              <button type="button" id="btnAddToCase" class="btn-glass ${isInCaseCart(d.id) ? 'in-cart' : ''}">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">${isInCaseCart(d.id) ? '<polyline points="20 6 9 17 4 12"/>' : '<line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>'}</svg>
+                <span>${isInCaseCart(d.id) ? 'อัปเดตในเคส' : 'เพิ่มเข้าเคส'}</span>
+              </button>
+              <button type="button" id="btnCopyRx" class="btn-glass">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                คัดลอก Rx
+              </button>
+            </div>
           </div>
         </div>
 
@@ -14828,6 +15322,11 @@
       const openSheetBtn = document.getElementById('btnOpenFormSheet');
       if (openSheetBtn) {
         openSheetBtn.addEventListener('click', openFormulationSheet);
+      }
+
+      const addCaseBtn = document.getElementById('btnAddToCase');
+      if (addCaseBtn && activeReg) {
+        addCaseBtn.addEventListener('click', addCurrentDrugToCaseCart);
       }
 
       const copyRx = document.getElementById('btnCopyRx');
@@ -15140,6 +15639,436 @@
     /* =========================================================================
        SHARE & BACKUP MODAL
        ========================================================================= */
+
+    /* =========================================================================
+       SIDE-BY-SIDE COMPARE MODAL (BSAVA 12e vs Plumb's 10e)
+       ========================================================================= */
+    let compareDrugId = null;
+
+    function buildDrugForSource(raw, src) {
+      if (!raw) return null;
+      if (src === 'plumbs') {
+        const p = PLUMBS_DATA[raw.id];
+        if (!p) return null;
+        return {
+          ...raw,
+          plumbsTitle: p.plumbsTitle || raw.altName || raw.name,
+          plumbsPage: p.plumbsPage || raw.plumbsPage || '',
+          regimens: p.regimens || { dog: [], cat: [] },
+          action: p.action || '',
+          uses: Array.isArray(p.uses) ? p.uses : [],
+          contraindications: p.contraindications || '',
+          adverse: p.adverse || '',
+          interactions: p.interactions || '',
+          safety: p.safety || '',
+          speciesAlerts: p.speciesAlerts || null,
+          sourceLabel: `Plumb's 10e ${p.plumbsPage || ''}`.trim()
+        };
+      }
+      return {
+        ...raw,
+        sourceLabel: raw.sourceLabel || `BSAVA 12e (2026) ${raw.bsavaPage}`
+      };
+    }
+
+    function renderCompareColContent(bookObj, sp, isPlumbs) {
+      if (!bookObj) {
+        return `<div class="compare-col-body">
+          <div class="plumbs-fallback-banner" style="margin-bottom:0;">
+            <div><strong>ไม่พบโมโนกราฟใน Plumb's 10e</strong>ยานี้ไม่มีหัวข้อแยกใน Plumb's 10th Edition — แนะนำอ้างอิงข้อมูลจาก BSAVA 12e (2026) ด้านซ้าย</div>
+          </div>
+        </div>`;
+      }
+      const regs = (bookObj.regimens && bookObj.regimens[sp]) || [];
+      const spAlert = bookObj.speciesAlerts && bookObj.speciesAlerts[sp];
+      return `<div class="compare-col-body">
+        <div>
+          <div class="compare-sec-title">ขนาดยา (${sp === 'dog' ? 'สุนัข' : 'แมว'} • ${regs.length} ข้อบ่งใช้)</div>
+          ${regs.length === 0
+            ? `<div class="compare-reg-card"><div class="compare-reg-note" style="color:var(--danger);font-weight:700;">ไม่มีขนาดยาแนะนำสำหรับ${sp === 'cat' ? 'แมว' : 'สุนัข'}ในตำรานี้</div></div>`
+            : regs.map(r => {
+                const rng = r.doseMin === r.doseMax ? `${r.doseMin}` : `${r.doseMin}–${r.doseMax}`;
+                return `<div class="compare-reg-card">
+                  <div class="compare-reg-top">
+                    <div class="compare-reg-name">${esc(r.title)}</div>
+                    <div class="compare-reg-dose">${esc(rng)} ${esc(r.unit)}</div>
+                  </div>
+                  <div class="compare-reg-meta">${esc(r.route)} &bull; ${esc(r.freq)}</div>
+                  <div class="compare-reg-note">${esc(r.note)}</div>
+                </div>`;
+              }).join('')
+          }
+        </div>
+        ${spAlert ? `<div class="alert-box ${spAlert.level || 'warn'}" style="margin:0;padding:9px 11px;font-size:12px;">
+          <div><strong>${esc(spAlert.title)}</strong>${esc(spAlert.text)}</div>
+        </div>` : ''}
+        <div>
+          <div class="compare-sec-title">ข้อห้ามใช้ &amp; ข้อควรระวัง</div>
+          <p class="compare-text">${esc(bookObj.contraindications || '—')}</p>
+        </div>
+        <div>
+          <div class="compare-sec-title">อาการไม่พึงประสงค์</div>
+          <p class="compare-text">${esc(bookObj.adverse || bookObj.adverseEffects || '—')}</p>
+        </div>
+        <div>
+          <div class="compare-sec-title">ปฏิกิริยาระหว่างยา</div>
+          <p class="compare-text">${esc(bookObj.interactions || '—')}</p>
+        </div>
+        <div>
+          <div class="compare-sec-title">การติดตามผล &amp; ความปลอดภัย</div>
+          <p class="compare-text">${esc(bookObj.safety || '—')}</p>
+        </div>
+      </div>`;
+    }
+
+    function buildCompareHtml(drugId) {
+      const raw = getRawDrug(drugId);
+      const bsava = buildDrugForSource(raw, 'bsava');
+      const plumbs = buildDrugForSource(raw, 'plumbs');
+      const sp = state.species;
+      const bRegs = (bsava.regimens && bsava.regimens[sp]) || [];
+      const pRegs = plumbs && plumbs.regimens ? (plumbs.regimens[sp] || []) : [];
+
+      let diffBadge = '';
+      if (!plumbs) {
+        diffBadge = `<span class="compare-diff-pill">มีเฉพาะใน BSAVA 12e</span>`;
+      } else if (bRegs.length && pRegs.length) {
+        const b0 = bRegs[0], p0 = pRegs[0];
+        const bRng = b0.doseMin === b0.doseMax ? `${b0.doseMin} ${b0.unit}` : `${b0.doseMin}–${b0.doseMax} ${b0.unit}`;
+        const pRng = p0.doseMin === p0.doseMax ? `${p0.doseMin} ${p0.unit}` : `${p0.doseMin}–${p0.doseMax} ${p0.unit}`;
+        if (bRng !== pRng) {
+          diffBadge = `<span class="compare-diff-pill">ขนาดเริ่มต้นต่างกัน: BSAVA ${esc(bRng)} vs Plumb's ${esc(pRng)}</span>`;
+        } else {
+          diffBadge = `<span class="compare-diff-pill same">ขนาดเริ่มต้นตรงกัน (${esc(bRng)})</span>`;
+        }
+      } else if (bRegs.length !== pRegs.length) {
+        diffBadge = `<span class="compare-diff-pill">คำแนะนำชนิดสัตว์ต่างกันใน 2 ตำรา</span>`;
+      }
+
+      return `
+        <div class="compare-topbar">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span style="font-size:12.5px;font-weight:700;color:var(--text);">ชนิดสัตว์:</span>
+            <button type="button" class="btn-compare-refs" data-compare-toggle-species="1">
+              ${sp === 'dog' ? 'โหมดสุนัข (Canine) ⇄ สลับเป็นแมว' : 'โหมดแมว (Feline) ⇄ สลับเป็นสุนัข'}
+            </button>
+          </div>
+          ${diffBadge}
+        </div>
+        <div class="compare-grid">
+          <div class="compare-col bsava">
+            <div class="compare-col-head bsava">
+              <span>BSAVA 12e (2026)</span>
+              <span class="compare-col-page">${esc(raw.sourceShort || raw.bsavaPage)}</span>
+            </div>
+            ${renderCompareColContent(bsava, sp, false)}
+          </div>
+          <div class="compare-col plumbs">
+            <div class="compare-col-head plumbs">
+              <span>Plumb's 10e</span>
+              <span class="compare-col-page">${plumbs ? esc(plumbs.plumbsPage) : 'ไม่มีโมโนกราฟ'}</span>
+            </div>
+            ${renderCompareColContent(plumbs, sp, true)}
+          </div>
+        </div>
+        <div class="compare-footer">
+          <button type="button" class="btn-secondary" data-compare-pick-source="bsava">ใช้ข้อมูล BSAVA 12e</button>
+          ${plumbs ? `<button type="button" class="btn-primary" style="background:linear-gradient(135deg,#D97706 0%,#EA580C 100%);" data-compare-pick-source="plumbs">ใช้ข้อมูล Plumb's 10e</button>` : ''}
+        </div>
+      `;
+    }
+
+    function openCompareModal(drugId) {
+      compareDrugId = drugId || state.selectedDrugId;
+      const raw = getRawDrug(compareDrugId);
+      document.getElementById('compareRefTitle').textContent = `เทียบ 2 ตำรา: ${raw.name}`;
+      document.getElementById('compareRefSubtitle').textContent = `${raw.altName} • ${raw.drugClass}`;
+      document.getElementById('compareRefBody').innerHTML = buildCompareHtml(compareDrugId);
+      document.getElementById('compareRefModal').classList.remove('hidden');
+    }
+
+    function closeCompareModal() {
+      document.getElementById('compareRefModal').classList.add('hidden');
+    }
+
+    /* =========================================================================
+       MULTI-DRUG CASE CART (Rx Builder + Auto Interaction Checker)
+       ========================================================================= */
+    function isInCaseCart(drugId) {
+      return state.caseCart.some(it => it.drugId === drugId);
+    }
+
+    function scanCaseCartInteractions(cartItems) {
+      const ids = Array.from(new Set((cartItems || []).map(it => it.drugId)));
+      if (ids.length < 2) return [];
+      const found = [];
+      for (const ix of INTERACTIONS) {
+        if (ids.includes(ix.pair[0]) && ids.includes(ix.pair[1])) {
+          found.push(ix);
+        }
+      }
+      found.sort((a, b) => (a.severity === 'high' ? 0 : 1) - (b.severity === 'high' ? 0 : 1));
+      return found;
+    }
+
+    function updateCaseCartBadge() {
+      const badge = document.getElementById('caseCartBadge');
+      if (!badge) return;
+      const count = state.caseCart.length;
+      badge.textContent = count;
+      badge.classList.toggle('hidden', count === 0);
+      const ixHits = scanCaseCartInteractions(state.caseCart);
+      const hasHigh = ixHits.some(ix => ix.severity === 'high');
+      badge.classList.toggle('has-high-risk', hasHigh);
+    }
+
+    function addCurrentDrugToCaseCart() {
+      const { d, activeReg } = getActiveDrugContext();
+      if (!d || !activeReg) return;
+      const snap = computeDoseSnapshot(d, activeReg);
+      const entry = {
+        drugId: d.id,
+        drugName: d.name,
+        species: state.species,
+        weightKg: snap.w,
+        refSource: d.activeSource,
+        sourceLabel: d.activeSourceLabel,
+        sourceShort: d.activeSourceShort,
+        regimenTitle: activeReg.title,
+        doseVal: snap.doseVal,
+        doseUnit: activeReg.unit,
+        route: activeReg.route,
+        freq: activeReg.freq,
+        primaryDisplayVal: snap.primaryDisplayVal,
+        primaryUnit: snap.primaryUnit,
+        secondaryVal: snap.secondaryVal,
+        formLabel: snap.fLabel,
+        isTopical: !!snap.isTopical,
+        canDispenseTab: !!snap.canDispenseTab && snap.dispenseWholeTabs > 0,
+        dispenseDays: snap.dispenseDays || 0,
+        dispenseFreqLabel: snap.dispenseFreqLabel || '',
+        dispenseWholeTabs: snap.dispenseWholeTabs || 0,
+        rxText: snap.rxText
+      };
+
+      const existingIdx = state.caseCart.findIndex(it => it.drugId === d.id);
+      if (existingIdx >= 0) {
+        state.caseCart[existingIdx] = entry;
+        showToast(`อัปเดต ${d.name} ในใบสั่งยาเคสนี้แล้ว (${state.caseCart.length} รายการ)`);
+      } else {
+        state.caseCart.push(entry);
+        const ixHits = scanCaseCartInteractions(state.caseCart);
+        const highCount = ixHits.filter(x => x.severity === 'high').length;
+        if (highCount > 0) {
+          showToast(`เพิ่ม ${d.name} แล้ว — ⚠ พบยาตีกันรุนแรง ${highCount} คู่ในเคส!`);
+        } else {
+          showToast(`เพิ่ม ${d.name} เข้าใบสั่งยาเคสนี้แล้ว (${state.caseCart.length} รายการ)`);
+        }
+      }
+      savePersisted();
+      updateCaseCartBadge();
+      const addBtn = document.getElementById('btnAddToCase');
+      if (addBtn) {
+        addBtn.classList.add('in-cart');
+        const spn = addBtn.querySelector('span');
+        if (spn) spn.textContent = 'อัปเดตในเคส';
+      }
+    }
+
+    function removeFromCaseCart(drugId) {
+      state.caseCart = state.caseCart.filter(it => it.drugId !== drugId);
+      savePersisted();
+      updateCaseCartBadge();
+      renderCaseCartModal();
+      const addBtn = document.getElementById('btnAddToCase');
+      if (addBtn && state.selectedDrugId === drugId) {
+        addBtn.classList.remove('in-cart');
+        const spn = addBtn.querySelector('span');
+        if (spn) spn.textContent = 'เพิ่มเข้าเคส';
+      }
+    }
+
+    function clearCaseCart() {
+      state.caseCart = [];
+      savePersisted();
+      updateCaseCartBadge();
+      renderCaseCartModal();
+      const addBtn = document.getElementById('btnAddToCase');
+      if (addBtn) {
+        addBtn.classList.remove('in-cart');
+        const spn = addBtn.querySelector('span');
+        if (spn) spn.textContent = 'เพิ่มเข้าเคส';
+      }
+      showToast('ล้างรายการใบสั่งยาเคสนี้แล้ว');
+    }
+
+    function buildCaseOpdSummaryText() {
+      const spTxt = state.species === 'dog' ? 'สุนัข' : 'แมว';
+      const wTxt = fmtNum(Number(state.weightKg) || 0);
+      const pName = (state.casePatientName || '').trim();
+      const header = pName
+        ? `[VetDose OPD Rx] ${pName} (${spTxt} ${wTxt} kg)`
+        : `[VetDose OPD Rx] ${spTxt} ${wTxt} kg`;
+      const lines = [header];
+      state.caseCart.forEach((it, i) => {
+        lines.push(`${i + 1}. ${it.rxText}`);
+      });
+      const ixHits = scanCaseCartInteractions(state.caseCart);
+      if (ixHits.length > 0) {
+        lines.push('');
+        lines.push(`[Interaction Alert: พบ ${ixHits.length} คู่ที่ต้องระวัง]`);
+        ixHits.forEach(ix => {
+          const d1 = getRawDrug(ix.pair[0]);
+          const d2 = getRawDrug(ix.pair[1]);
+          lines.push(`- [${ix.severity === 'high' ? 'เสี่ยงสูง' : 'ระวัง'}] ${d1.name} + ${d2.name}: ${ix.title}`);
+        });
+      }
+      return lines.join('\n');
+    }
+
+    function formatThaiClientRoute(route) {
+      const r = (route || '').toLowerCase();
+      if (r.includes('topical eye')) return 'หยอด/ป้ายตา';
+      if (r.includes('p.o.')) return 'ป้อนกิน';
+      if (r.includes('otm')) return 'หยอดกระพุ้งแก้ม';
+      if (r.includes('s.c.')) return 'ฉีดใต้ผิวหนัง';
+      if (r.includes('i.m.')) return 'ฉีดเข้ากล้ามเนื้อ';
+      if (r.includes('i.v.')) return 'ฉีดเข้าหลอดเลือดดำ';
+      return route || 'ให้ยา';
+    }
+
+    function buildCaseClientLineText() {
+      const spTxt = state.species === 'dog' ? 'สุนัข' : 'แมว';
+      const wTxt = fmtNum(Number(state.weightKg) || 0);
+      const pName = (state.casePatientName || '').trim();
+      const title = pName
+        ? `สรุปวิธีให้ยาสำหรับ ${pName} (${spTxt} ${wTxt} kg)`
+        : `สรุปวิธีให้ยา (${spTxt} ${wTxt} kg)`;
+      const lines = [title];
+      let hasOphth = false;
+      state.caseCart.forEach((it, i) => {
+        if (it.isTopical) hasOphth = true;
+        lines.push(`${i + 1}. ${it.drugName} (${it.formLabel})`);
+        const amt = it.isTopical
+          ? `${it.primaryDisplayVal} ${it.primaryUnit}`
+          : (it.secondaryVal && it.secondaryVal !== '—' ? it.secondaryVal : `${it.primaryDisplayVal} ${it.primaryUnit}`);
+        lines.push(`   • วิธีให้: ${formatThaiClientRoute(it.route)} ครั้งละ ${amt} • ความถี่: ${it.freq}`);
+        if (it.canDispenseTab && it.dispenseWholeTabs > 0) {
+          lines.push(`   • จำนวนยาที่จ่าย: ${it.dispenseWholeTabs} เม็ด (สำหรับ ${it.dispenseDays} วัน)`);
+        }
+      });
+      if (hasOphth) {
+        lines.push('');
+        lines.push('หมายเหตุยาหยอดตา: หยอดแต่ละตัวห่างกัน 5–10 นาที (เขย่าขวดถ้าเป็นยาน้ำแขวนตะกอน และป้ายยาขี้ผึ้งเป็นลำดับสุดท้าย)');
+      }
+      lines.push('หากพบอาการผิดปกติ เช่น อาเจียน ซึม เบื่ออาหาร หรือแพ้ยา กรุณาหยุดยาและติดต่อสัตวแพทย์ทันที');
+      return lines.join('\n');
+    }
+
+    function renderCaseCartModal() {
+      const body = document.getElementById('caseCartBody');
+      if (!body) return;
+      const items = state.caseCart;
+      const spTxt = state.species === 'dog' ? 'สุนัข' : 'แมว';
+      const wTxt = fmtNum(Number(state.weightKg) || 0);
+      document.getElementById('caseCartSubtitle').textContent = `${spTxt} ${wTxt} kg • ${items.length} รายการยาในเคสนี้`;
+
+      if (items.length === 0) {
+        body.innerHTML = `<div class="empty-state" style="padding:26px 14px;">
+          <div style="font-weight:700;color:var(--text);margin-bottom:5px;">ยังไม่มีรายการยาในเคสนี้</div>
+          <div style="font-size:13px;color:var(--text-secondary);">เปิดดูตัวยาที่ต้องการ คำนวณขนาดยา แล้วกดปุ่ม <strong>+ เพิ่มเข้าเคส</strong> บนการ์ดผลลัพธ์ เพื่อรวมใบสั่งยาและเช็กปฏิกิริยาระหว่างยาอัตโนมัติ</div>
+        </div>`;
+        return;
+      }
+
+      const ixHits = scanCaseCartInteractions(items);
+      const highHits = ixHits.filter(x => x.severity === 'high');
+      const totalPairs = Math.floor((items.length * (items.length - 1)) / 2);
+
+      let ixHtml = '';
+      if (items.length >= 2) {
+        if (ixHits.length === 0) {
+          ixHtml = `<div class="cart-ix-box safe">
+            <strong>✓ ไม่พบปฏิกิริยาระหว่างยาที่รุนแรงในรายการนี้</strong>
+            ตรวจสอบครบทั้ง ${totalPairs} คู่ยาจากฐานข้อมูล ${INTERACTIONS.length} คู่ในคลัง VetDose แล้ว
+          </div>`;
+        } else {
+          const boxCls = highHits.length > 0 ? 'high' : 'warn';
+          ixHtml = `<div class="cart-ix-box ${boxCls}">
+            <strong style="display:block;margin-bottom:6px;">⚠ พบปฏิกิริยาระหว่างยา ${ixHits.length} คู่ในเคสนี้ (${highHits.length > 0 ? `เสี่ยงสูง ${highHits.length} คู่` : 'ระดับเฝ้าระวัง/แยกเวลา'})</strong>
+            ${ixHits.map(ix => {
+              const d1 = getRawDrug(ix.pair[0]);
+              const d2 = getRawDrug(ix.pair[1]);
+              return `<div style="margin-top:6px;padding-top:6px;border-top:1px dashed currentColor;">
+                <div style="font-weight:800;">${ix.severity === 'high' ? '⛔' : '⚠'} ${esc(d1.name)} + ${esc(d2.name)} — ${esc(ix.title)}</div>
+                <div style="font-size:12px;opacity:0.92;margin-top:2px;">${esc(ix.detail)}</div>
+              </div>`;
+            }).join('')}
+          </div>`;
+        }
+      }
+
+      const listHtml = items.map((it, idx) => `
+        <div class="cart-item-card">
+          <div class="cart-item-main">
+            <div class="cart-item-title-row">
+              <button type="button" class="cart-item-link" data-cart-jump="${it.drugId}">${idx + 1}. ${esc(it.drugName)}</button>
+              <span class="source-pill ${it.refSource === 'plumbs' ? 'plumbs-active' : 'bsava'}" style="font-size:10px;padding:2px 7px;">${esc(it.sourceShort)}</span>
+            </div>
+            <div class="cart-item-dose tabular">
+              ${it.isTopical ? `${esc(it.primaryDisplayVal)} ${esc(it.primaryUnit)}` : `${esc(it.primaryDisplayVal)} ${esc(it.primaryUnit)} (${esc(it.secondaryVal)})`}
+            </div>
+            <div class="cart-item-sub">${esc(it.regimenTitle)} &bull; ${esc(it.route)} &bull; ${esc(it.freq)}</div>
+            <div class="cart-item-sub">${esc(it.formLabel)}</div>
+            ${it.canDispenseTab && it.dispenseWholeTabs > 0 ? `<span class="cart-item-dispense tabular">จ่าย ${it.dispenseDays} วัน (${esc(it.dispenseFreqLabel)}) = ${it.dispenseWholeTabs} เม็ด</span>` : ''}
+          </div>
+          <button type="button" class="icon-btn" data-cart-remove="${it.drugId}" title="นำออกจากเคส" aria-label="นำ ${esc(it.drugName)} ออกจากเคส" style="width:30px;height:30px;flex-shrink:0;">&times;</button>
+        </div>
+      `).join('');
+
+      body.innerHTML = `
+        <div class="cart-patient-row">
+          <input type="text" id="cartPatientNameInput" class="cart-patient-input" value="${esc(state.casePatientName || '')}" placeholder="ชื่อสัตว์ป่วย / HN (ไม่บังคับ — ใส่เพื่อขึ้นหัวใบสั่งยา)">
+          <button type="button" id="btnClearCaseCart" class="btn-secondary" style="padding:7px 12px;font-size:12.5px;">ล้างทั้งหมด</button>
+        </div>
+        ${ixHtml}
+        <div>${listHtml}</div>
+        <div class="cart-copy-grid">
+          <button type="button" id="btnCopyCaseOpd" class="cart-copy-btn opd">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            คัดลอกสรุป OPD Chart
+          </button>
+          <button type="button" id="btnCopyCaseLine" class="cart-copy-btn line">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            คัดลอกวิธีป้อนยา (ส่ง LINE)
+          </button>
+        </div>
+      `;
+
+      const pInput = document.getElementById('cartPatientNameInput');
+      if (pInput) {
+        pInput.addEventListener('input', e => {
+          state.casePatientName = e.target.value;
+          savePersisted();
+        });
+      }
+      const clrBtn = document.getElementById('btnClearCaseCart');
+      if (clrBtn) clrBtn.addEventListener('click', clearCaseCart);
+      const opdBtn = document.getElementById('btnCopyCaseOpd');
+      if (opdBtn) opdBtn.addEventListener('click', () => copyText(buildCaseOpdSummaryText(), 'คัดลอกสรุปใบสั่งยา OPD Chart แล้ว'));
+      const lineBtn = document.getElementById('btnCopyCaseLine');
+      if (lineBtn) lineBtn.addEventListener('click', () => copyText(buildCaseClientLineText(), 'คัดลอกวิธีป้อนยาสำหรับส่ง LINE แล้ว'));
+    }
+
+    function openCaseCartModal() {
+      renderCaseCartModal();
+      document.getElementById('caseCartModal').classList.remove('hidden');
+    }
+
+    function closeCaseCartModal() {
+      document.getElementById('caseCartModal').classList.add('hidden');
+    }
+
     function openShareModal() {
       const payload = JSON.stringify({
         favorites: state.favorites,
@@ -15251,6 +16180,52 @@
         const refBtn = e.target.closest('[data-ref-source]');
         if (refBtn) {
           setRefSource(refBtn.dataset.refSource);
+          return;
+        }
+
+        const cmpOpenBtn = e.target.closest('[data-open-compare]');
+        if (cmpOpenBtn) {
+          openCompareModal(cmpOpenBtn.dataset.openCompare);
+          return;
+        }
+
+        const cmpSpBtn = e.target.closest('[data-compare-toggle-species]');
+        if (cmpSpBtn) {
+          setSpecies(state.species === 'dog' ? 'cat' : 'dog');
+          if (compareDrugId) {
+            document.getElementById('compareRefBody').innerHTML = buildCompareHtml(compareDrugId);
+          }
+          return;
+        }
+
+        const cmpPickBtn = e.target.closest('[data-compare-pick-source]');
+        if (cmpPickBtn) {
+          setRefSource(cmpPickBtn.dataset.comparePickSource);
+          closeCompareModal();
+          return;
+        }
+
+        const cartRmBtn = e.target.closest('[data-cart-remove]');
+        if (cartRmBtn) {
+          removeFromCaseCart(cartRmBtn.dataset.cartRemove);
+          return;
+        }
+
+        const cartJumpBtn = e.target.closest('[data-cart-jump]');
+        if (cartJumpBtn) {
+          const jId = cartJumpBtn.dataset.cartJump;
+          closeCaseCartModal();
+          state.activeNav = 'drugs';
+          state.selectedDrugId = jId;
+          state.selectedRegimenIdx = 0;
+          state.customDose = null;
+          state.dispenseFreqOverride = null;
+          state.useCustomStrength = false;
+          syncFormulationToActiveRegimen({ keepIfCompatible: false });
+          state.mobileDetailOpen = true;
+          renderTopbar();
+          renderDrugList();
+          renderDrugDetail();
           return;
         }
 
@@ -15429,6 +16404,17 @@
       document.getElementById('btnClearIx').addEventListener('click', () => {
         state.ixSelected = [];
         renderInteractions();
+      });
+
+      // Case Cart & Compare modals
+      document.getElementById('btnOpenCaseCart').addEventListener('click', openCaseCartModal);
+      document.getElementById('btnCloseCaseCart').addEventListener('click', closeCaseCartModal);
+      document.getElementById('caseCartModal').addEventListener('click', e => {
+        if (e.target.id === 'caseCartModal') closeCaseCartModal();
+      });
+      document.getElementById('btnCloseCompareModal').addEventListener('click', closeCompareModal);
+      document.getElementById('compareRefModal').addEventListener('click', e => {
+        if (e.target.id === 'compareRefModal') closeCompareModal();
       });
 
       // Share modal
